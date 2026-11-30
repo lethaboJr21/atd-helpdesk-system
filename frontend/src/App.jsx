@@ -234,23 +234,30 @@ function AdminRoute({ children }) {
 }
 
 function HomeRoute({ production }) {
-  const {
-    user,
-    employeeView,
-  } = useAuth();
+  const { user, employeeView } = useAuth();
+  const [financeLanding, setFinanceLanding] = useState({ loading: true, allowed: false });
+  const role = String(user?.role || "").trim().toLowerCase();
+  const financeLandingRole = ["user", "manager"].includes(role);
 
-  if (production) {
-    return (
-      <OperationsRoute>
-        <ProductionDashboard />
-      </OperationsRoute>
-    );
+  useEffect(() => {
+    let active = true;
+    if (production || employeeView || !financeLandingRole) {
+      setFinanceLanding({ loading: false, allowed: false });
+      return () => { active = false; };
+    }
+    import("./services/api")
+      .then(({ financeWorkspaceApi }) => financeWorkspaceApi.accessContext())
+      .then(() => active && setFinanceLanding({ loading: false, allowed: true }))
+      .catch(() => active && setFinanceLanding({ loading: false, allowed: false }));
+    return () => { active = false; };
+  }, [employeeView, financeLandingRole, production, user?.id]);
+
+  if (production) return <OperationsRoute><ProductionDashboard /></OperationsRoute>;
+  if (financeLanding.loading && financeLandingRole && !employeeView) {
+    return <LoadingScreen message="Opening your workspace..." />;
   }
-
-  if (user?.role === "user" || employeeView) {
-    return <EmployeeDashboard />;
-  }
-
+  if (!employeeView && financeLanding.allowed) return <Navigate to="/finance-workspace" replace />;
+  if (role === "user" || employeeView) return <EmployeeDashboard />;
   return <Dashboard />;
 }
 
