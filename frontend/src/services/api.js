@@ -12,7 +12,7 @@ function getModuleBase() {
     : "/helpdesk";
 }
 
-// Dev uses a relative path so the Vite proxy forwards /api to the backend Ã¢â‚¬â€
+// Dev uses a relative path so the Vite proxy forwards /api to the backend —
 // works from any machine, not just the server itself.
 const API_BASE = import.meta.env.MODE === "production"
   ? `${window.location.origin}${getModuleBase()}/api`
@@ -33,7 +33,7 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) localStorage.removeItem("token");
+    if (error.response?.status === 401) { localStorage.removeItem("token"); if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("atd:session-expired", { detail: { code: error.response?.data?.code || "UNAUTHENTICATED" } })); }
     return Promise.reject(error);
   }
 );
@@ -477,6 +477,12 @@ export const financeWorkspaceManagementApi = {
 };
 export const financeWorkspaceApi = {
   myWork: () => api.get("/finance-workspace/my-work"),
+  myEvidence: () => api.get("/finance-workspace/evidence/my/all"),
+  uploadEvidence: (recordType, recordId, formData) => api.post(`/finance-workspace/evidence/${recordType}/${recordId}/upload`, formData, { headers: { "Content-Type": "multipart/form-data" } }),
+  submissionWorkflow: ticketId => api.get(`/finance-workspace/submission-workflow/${ticketId}`),
+  submitFinanceWork: (ticketId,data) => api.post(`/finance-workspace/submission-workflow/${ticketId}/submit`,data),
+  firstReviewFinanceWork: (ticketId,data) => api.post(`/finance-workspace/submission-workflow/${ticketId}/first-review`,data),
+  finalSignoffFinanceWork: (ticketId,data) => api.post(`/finance-workspace/submission-workflow/${ticketId}/final-signoff`,data),
   financeTaskControl: ticketId => api.get(`/finance-workspace/tasking/${ticketId}/control`),
   updateFinanceTaskReminder: (ticketId,data) => api.put(`/finance-workspace/tasking/${ticketId}/reminders`,data),
   classifyFinanceCommunication: (ticketId,data) => api.post(`/finance-workspace/tasking/${ticketId}/communications`,data),
@@ -560,11 +566,20 @@ export const financeWorkspaceApi = {
   exportPreview: (params={}) => api.get("/finance-workspace/export-preview",{params}),
   downloadExport: () => api.get("/finance-workspace/export.xlsx?reviewed=true",{responseType:"blob"}),
   myKpi: (period) => api.get("/finance-workspace/my-kpi",{params:{period}}),
+  monthlyKpiOptions: (params) => api.get("/finance-workspace/monthly-kpi/options", { params }),
+  monthlyKpiEvidence: (params) => api.get("/finance-workspace/monthly-kpi/evidence", { params }),
+  saveMonthlyKpiReview: (kpiId, data) => api.put(`/finance-workspace/monthly-kpi/reviews/${kpiId}`, data),
+  linkMonthlyKpiWork: (data) => api.post("/finance-workspace/monthly-kpi/work-links", data),
   kpiScores: (params={}) => api.get("/finance-workspace/kpi-scores",{params}),
   recalculateKpiScores: (data={}) => api.post("/finance-workspace/kpi-scores/recalculate",data),
   kpiObjectives: () => api.get("/finance-workspace/kpi-objectives"),
   createExtensionRequest: data => api.post("/finance-workspace/extensions",data),
   decideExtension: (id,data) => api.post(`/finance-workspace/extensions/${id}/decision`,data),
+  journalWorkflowSubmit: (journalId) => api.post(`/finance-workspace/journal-workflow/journals/${journalId}/submit`),
+  journalWorkflowApprove: (journalId, data) => api.post(`/finance-workspace/journal-workflow/journals/${journalId}/approve`, data),
+  journalWorkflowReject: (journalId, data) => api.post(`/finance-workspace/journal-workflow/journals/${journalId}/reject`, data),
+  journalWorkflowReturn: (journalId, data) => api.post(`/finance-workspace/journal-workflow/journals/${journalId}/return`, data),
+  journalWorkflowResubmit: (journalId) => api.post(`/finance-workspace/journal-workflow/journals/${journalId}/resubmit`),
   exemptApproval: (type,id,data) => api.post(`/finance-workspace/approvals/${type}/${id}/exempt`,data),
   portfolioItems: (portfolio,params={}) => api.get(`/finance-workspace/portfolios/${portfolio}/items`,{params}),
   reminderStatus: () => api.get("/finance-workspace/reminders/status"),

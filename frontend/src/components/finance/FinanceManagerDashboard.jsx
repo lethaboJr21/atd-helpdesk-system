@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import FinanceMonthlyKpiPanel from "./FinanceMonthlyKpiPanel";
+import { useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle,
   BarChart3,
@@ -10,6 +11,8 @@ import {
   Gauge,
   Loader2,
   Package,
+  RefreshCw,
+  Search,
   ShieldAlert,
   Target,
   TrendingDown,
@@ -46,7 +49,7 @@ function OverdueByEmployeePanel({ data }) {
       <div className="mt-3 space-y-3">
         {data.map((emp) => (
           <div key={emp.userId} className="rounded-lg border border-slate-100 p-3">
-            <p className="font-semibold text-slate-800">{emp.name} — {emp.items.length} overdue</p>
+            <p className="font-semibold text-slate-800">{emp.name} â€” {emp.items.length} overdue</p>
             <div className="mt-2 space-y-1">
               {emp.items.map((item) => (
                 <div key={item.workItemId} className={`flex items-center justify-between rounded px-2 py-1 text-xs ${escalationTone(item.escalationLevel)}`}>
@@ -126,7 +129,7 @@ function ExtensionsPanel({ data }) {
           <p className="text-xs font-bold uppercase text-amber-500">Pending ({pending.length})</p>
           {pending.slice(0, 8).map((x) => (
             <div key={x.id} className="mt-1 rounded border border-amber-100 bg-amber-50 px-2 py-1 text-xs">
-              <span className="font-medium">{x.reference || x.work_item_id}</span> — {x.reason}
+              <span className="font-medium">{x.reference || x.work_item_id}</span> â€” {x.reason}
             </div>
           ))}
           {!pending.length && <p className={muted}>No pending extensions.</p>}
@@ -135,7 +138,7 @@ function ExtensionsPanel({ data }) {
           <p className="text-xs font-bold uppercase text-green-500">Approved ({approved.length})</p>
           {approved.slice(0, 8).map((x) => (
             <div key={x.id} className="mt-1 rounded border border-green-100 bg-green-50 px-2 py-1 text-xs">
-              <span className="font-medium">{x.reference || x.work_item_id}</span> — until {formatFinanceDate(x.approved_due_at)}
+              <span className="font-medium">{x.reference || x.work_item_id}</span> â€” until {formatFinanceDate(x.approved_due_at)}
             </div>
           ))}
           {!approved.length && <p className={muted}>No approved extensions.</p>}
@@ -323,6 +326,9 @@ export default function FinanceManagerDashboard({ period: propPeriod, onOpenTick
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [query, setQuery] = useState("");
+  const [riskFilter, setRiskFilter] = useState("all");
+  const [refreshKey, setRefreshKey] = useState(0);
 
   const handleViewChange = (nextView) => {
     setView(nextView);
@@ -347,7 +353,7 @@ export default function FinanceManagerDashboard({ period: propPeriod, onOpenTick
     };
     load();
     return () => { cancelled = true; };
-  }, [period]);
+  }, [period, refreshKey]);
 
   const handleAction = async (key) => {
     if (key === "recalculate-kpi") {
@@ -372,9 +378,29 @@ export default function FinanceManagerDashboard({ period: propPeriod, onOpenTick
     }
   };
 
+  const filteredStaff = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+    return (data?.staff || []).filter((employee) => {
+      const haystack = [employee.name, employee.finance_function, employee.job_title, employee.availability_status]
+        .filter(Boolean).join(" ").toLowerCase();
+      const queryMatches = !normalizedQuery || haystack.includes(normalizedQuery);
+      const overdue = Number(employee.overdue_work || 0);
+      const riskMatches = riskFilter === "all"
+        || (riskFilter === "overdue" && overdue > 0)
+        || (riskFilter === "kpi-risk" && employee.kpiRiskFlag)
+        || (riskFilter === "clear" && overdue === 0 && !employee.kpiRiskFlag);
+      return queryMatches && riskMatches;
+    });
+  }, [data?.staff, query, riskFilter]);
+
+
   if (loading) return <div className="flex items-center justify-center gap-2 py-10 text-slate-500"><Loader2 className="h-5 w-5 animate-spin" /> Loading manager dashboard...</div>;
   if (error) return <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-red-700"><p className="font-bold">{error}</p></div>;
   if (!data) return null;
+
+  const urgentCount = Number(data?.summary?.totalOverdue || 0)
+    + Number(data?.summary?.totalPendingReviews || 0)
+    + Number(data?.summary?.totalEvidenceRequired || 0);
 
   const summaryMetrics = [
     { label: "Active Staff", value: data.summary?.active_staff || 0, Icon: Users },
@@ -389,12 +415,31 @@ export default function FinanceManagerDashboard({ period: propPeriod, onOpenTick
   ];
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
+      <section className="overflow-hidden rounded-2xl bg-gradient-to-r from-slate-950 via-cyan-950 to-teal-900 p-5 text-white shadow-lg">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-200">Finance operational command centre</p>
+            <h2 className="mt-1 text-2xl font-black">Manager view</h2>
+            <p className="mt-2 max-w-2xl text-sm text-cyan-50">Prioritise exceptions, reviews and team workload within your authorised Finance reporting scope.</p>
+          </div>
+          <div className="rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-right backdrop-blur">
+            <p className="text-xs uppercase tracking-wide text-cyan-100">Items needing attention</p>
+            <p className="text-3xl font-black">{urgentCount}</p>
+          </div>
+        </div>
+      </section>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-bold text-slate-900">Finance Manager Dashboard</h2>
+        <div>
+          <h2 className="text-lg font-bold text-slate-900">Finance Manager Dashboard</h2>
+          <p className="text-xs text-slate-500">Period {period} Â· {filteredStaff.length} of {(data.staff || []).length} team members shown</p>
+        </div>
         <div className="flex items-center gap-2">
           <DashboardViewSwitcher view={view} onViewChange={handleViewChange} />
-          <input type="month" value={period} onChange={(e) => setPeriod(e.target.value)} className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm" />
+          <input aria-label="Finance reporting period" type="month" value={period} onChange={(e) => setPeriod(e.target.value)} className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm" />
+          <button type="button" onClick={() => setRefreshKey((value) => value + 1)} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} /> Refresh
+          </button>
         </div>
       </div>
 
@@ -410,9 +455,28 @@ export default function FinanceManagerDashboard({ period: propPeriod, onOpenTick
 
       <SummaryMetricGrid metrics={summaryMetrics} columns={9} />
 
+      <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_220px]">
+          <label className="relative block">
+            <span className="sr-only">Search Finance team members</span>
+            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search employee, function, position or availability" className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-sm focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-200" />
+          </label>
+          <label>
+            <span className="sr-only">Filter team risk</span>
+            <select value={riskFilter} onChange={(event) => setRiskFilter(event.target.value)} className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-200">
+              <option value="all">All team members</option>
+              <option value="overdue">Overdue work</option>
+              <option value="kpi-risk">KPI risk</option>
+              <option value="clear">No current risk</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
       {view === "management" ? (
         <>
-          <StaffWorkloadPanel staff={data.staff} />
+          <StaffWorkloadPanel staff={filteredStaff} />
 
           <div className="grid gap-4 lg:grid-cols-2">
             <QualitySummaryPanel data={data.qualitySummary} />
@@ -438,6 +502,6 @@ export default function FinanceManagerDashboard({ period: propPeriod, onOpenTick
           </div>
         </>
       )}
-    </div>
+    <FinanceMonthlyKpiPanel employees={data.staff||data.employees||[]} /></div>
   );
 }

@@ -1,4 +1,4 @@
-﻿const express = require("express");
+const express = require("express");
 const auth = require("../middleware/auth");
 const allowRoles = require("../middleware/roles");
 const financeAccess = require("../middleware/financeAccess");
@@ -353,6 +353,7 @@ router.get("/reminders/status",managers,async(_req,res,next)=>{try{const lastRun
 
 router.use("/kpi-config",require("./financeKpiConfig"));
 router.use("/journal-workflow",require("./financeJournalWorkflow"));
+router.use("/monthly-kpi",require("./financeMonthlyKpi"));
 router.use("/management-dashboard",require("./financeManagementDashboard"));
 router.use("/delegated-authority",require("./financeDelegatedAuthority"));
 router.use("/email-allocation",require("./financeEmailAllocation"));
