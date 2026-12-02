@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ShieldCheck, UserCog, X } from "lucide-react";
+import { KeyRound, ShieldCheck, UserCog, X } from "lucide-react";
 import { userApi } from "../services/api";
 
 const ROLE_DESCRIPTIONS = {
@@ -20,6 +20,9 @@ export default function UserEditDialog({ account, roles, departments, onClose, o
   const [section, setSection] = useState(initialSection === "approve" ? "role" : initialSection);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [password, setPassword] = useState("");
+  const [passwordReason, setPasswordReason] = useState("");
+  const [allowMicrosoftSso, setAllowMicrosoftSso] = useState(true);
   const [form, setForm] = useState({
     name: account.name || "",
     email: account.email || "",
@@ -63,7 +66,8 @@ export default function UserEditDialog({ account, roles, departments, onClose, o
     setError("");
     try {
       if (section === "profile") await saveProfile();
-      else await saveRole();
+        else if (section === "role") await saveRole();
+        else { await userApi.setUserPassword(account.id, { password, reason: passwordReason, allowMicrosoftSso }); onSaved(account.has_local_password ? "Account password reset." : "Account password added."); }
     } catch (requestError) {
       setError(getErrorMessage(requestError));
     } finally {
@@ -82,6 +86,7 @@ export default function UserEditDialog({ account, roles, departments, onClose, o
         <div className="flex gap-2 border-b p-4">
           <button type="button" onClick={() => setSection("profile")} className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold ${section === "profile" ? "portal-accent-fill bg-[var(--portal-primary)] text-white" : "portal-surface-muted portal-copy"}`}><UserCog className="h-4 w-4" />Profile</button>
           <button type="button" onClick={() => setSection("role")} className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold ${section === "role" ? "portal-accent-fill bg-[var(--portal-primary)] text-white" : "portal-surface-muted portal-copy"}`}><ShieldCheck className="h-4 w-4" />Role</button>
+            <button type="button" onClick={() => setSection("password")} className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold ${section === "password" ? "portal-accent-fill bg-[var(--portal-primary)] text-white" : "portal-surface-muted portal-copy"}`}><KeyRound className="h-4 w-4" />Password</button>
         </div>
 
         <form onSubmit={submit} className="space-y-5 p-6">
@@ -102,7 +107,7 @@ export default function UserEditDialog({ account, roles, departments, onClose, o
               <Field label="Employment status"><select className="input" value={form.employmentStatus} onChange={(e) => update("employmentStatus", e.target.value)}><option value="active">Active</option><option value="contractor">Contractor</option><option value="transferred">Transferred</option><option value="suspended">Suspended</option><option value="resigned">Resigned</option></select></Field>
               <Field label="Account type"><select className="input" value={form.accountType} onChange={(e) => update("accountType", e.target.value)}><option value="person">Person</option><option value="shared">Shared</option><option value="service">Service</option><option value="department">Department</option><option value="automation">Automation</option><option value="generic">Generic</option></select></Field>
             </div>
-          ) : (
+          ) : section === "role" ? (
             <div className="mx-auto max-w-xl">
               <Field label={approving ? "Approval role" : "Portal role"}>
                 <select className="input" value={form.role} onChange={(e) => update("role", e.target.value)} disabled={!roles.length}>
@@ -111,6 +116,13 @@ export default function UserEditDialog({ account, roles, departments, onClose, o
               </Field>
               <div className="mt-4 rounded-xl border border-[var(--portal-selected-border)] bg-[var(--portal-selected-bg)] p-4 text-sm text-[var(--portal-primary-hover)]">{roleDescription}</div>
               {form.role === "superadmin" && <div className="mt-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-700">Superadministrator is a protected role with full platform authority.</div>}
+            </div>
+          ) : (
+            <div className="mx-auto max-w-xl space-y-4">
+              <div className="rounded-xl border p-4 text-sm">Current local password: <b>{account.has_local_password ? "Enabled" : "Not assigned"}</b></div>
+              <Field label={account.has_local_password ? "New password" : "Password"}><input type="password" className="input" minLength="8" value={password} onChange={(e) => setPassword(e.target.value)} required /></Field>
+              <Field label="Governance reason"><textarea className="input" minLength="5" value={passwordReason} onChange={(e) => setPasswordReason(e.target.value)} required /></Field>
+              <label className="flex items-center gap-3 rounded-xl border p-4"><input type="checkbox" checked={allowMicrosoftSso} onChange={(e) => setAllowMicrosoftSso(e.target.checked)} /><span>Keep Microsoft SSO available. The login page will show both Microsoft and password options.</span></label>
             </div>
           )}
 

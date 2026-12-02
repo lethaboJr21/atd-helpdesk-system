@@ -14,7 +14,33 @@
         "ProductionUser":  "atddev",
         "ProductionRoot":  "/var/www/atd-helpdesk",
         "Environment":  "Production",
-        "Reportable":  true
+        "Reportable":  true,
+        "financeWorkspaceContinuation":  {
+                                             "updatedAt":  "2026-11-26T13:32:41.1402856+02:00",
+                                             "project":  "ATD Helpdesk",
+                                             "focus":  "Finance Workspace employee and manager workflow",
+                                             "currentScript":  "1086_finance_employee_manager_access_batch.ps1",
+                                             "status":  "implementation pending",
+                                             "repositoryRoot":  "C:\\Users\\jeffrey.motepe\\OneDrive - ATD-Alliance\\Documents\\atd-helpdesk-deployment\\atd-helpdesk",
+                                             "supersededScripts":  "1074-1085",
+                                             "nextTasks":  [
+                                                               "complete Script 1086 locally",
+                                                               "Finance SharePoint submission and history",
+                                                               "first reviewer comments and approval",
+                                                               "Finance manager sign-off and Quality rating",
+                                                               "email and in-app direct-link lifecycle",
+                                                               "role isolation validation",
+                                                               "production deployment after all gates pass"
+                                                           ],
+                                             "canonicalFiles":  [
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTEXT.md",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTINUATION_PROMPT.md"
+                                                                ]
+                                         }
     },
     {
         "MilestoneId":  "W20261026-001",
@@ -31,7 +57,33 @@
         "ProductionUser":  "atddev",
         "ProductionRoot":  "/var/www/atd-helpdesk",
         "Environment":  "Production",
-        "Reportable":  true
+        "Reportable":  true,
+        "financeWorkspaceContinuation":  {
+                                             "updatedAt":  "2026-11-26T13:32:41.1402856+02:00",
+                                             "project":  "ATD Helpdesk",
+                                             "focus":  "Finance Workspace employee and manager workflow",
+                                             "currentScript":  "1086_finance_employee_manager_access_batch.ps1",
+                                             "status":  "implementation pending",
+                                             "repositoryRoot":  "C:\\Users\\jeffrey.motepe\\OneDrive - ATD-Alliance\\Documents\\atd-helpdesk-deployment\\atd-helpdesk",
+                                             "supersededScripts":  "1074-1085",
+                                             "nextTasks":  [
+                                                               "complete Script 1086 locally",
+                                                               "Finance SharePoint submission and history",
+                                                               "first reviewer comments and approval",
+                                                               "Finance manager sign-off and Quality rating",
+                                                               "email and in-app direct-link lifecycle",
+                                                               "role isolation validation",
+                                                               "production deployment after all gates pass"
+                                                           ],
+                                             "canonicalFiles":  [
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTEXT.md",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTINUATION_PROMPT.md"
+                                                                ]
+                                         }
     },
     {
         "MilestoneId":  "W20261026-002",
@@ -48,7 +100,33 @@
         "ProductionUser":  "atddev",
         "ProductionRoot":  "/var/www/atd-helpdesk",
         "Environment":  "Production",
-        "Reportable":  true
+        "Reportable":  true,
+        "financeWorkspaceContinuation":  {
+                                             "updatedAt":  "2026-11-26T13:32:41.1402856+02:00",
+                                             "project":  "ATD Helpdesk",
+                                             "focus":  "Finance Workspace employee and manager workflow",
+                                             "currentScript":  "1086_finance_employee_manager_access_batch.ps1",
+                                             "status":  "implementation pending",
+                                             "repositoryRoot":  "C:\\Users\\jeffrey.motepe\\OneDrive - ATD-Alliance\\Documents\\atd-helpdesk-deployment\\atd-helpdesk",
+                                             "supersededScripts":  "1074-1085",
+                                             "nextTasks":  [
+                                                               "complete Script 1086 locally",
+                                                               "Finance SharePoint submission and history",
+                                                               "first reviewer comments and approval",
+                                                               "Finance manager sign-off and Quality rating",
+                                                               "email and in-app direct-link lifecycle",
+                                                               "role isolation validation",
+                                                               "production deployment after all gates pass"
+                                                           ],
+                                             "canonicalFiles":  [
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTEXT.md",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTINUATION_PROMPT.md"
+                                                                ]
+                                         }
     },
     {
         "MilestoneId":  "W20261026-003",
@@ -65,7 +143,33 @@
         "ProductionUser":  "atddev",
         "ProductionRoot":  "/var/www/atd-helpdesk",
         "Environment":  "Production",
-        "Reportable":  true
+        "Reportable":  true,
+        "financeWorkspaceContinuation":  {
+                                             "updatedAt":  "2026-11-26T13:32:41.1402856+02:00",
+                                             "project":  "ATD Helpdesk",
+                                             "focus":  "Finance Workspace employee and manager workflow",
+                                             "currentScript":  "1086_finance_employee_manager_access_batch.ps1",
+                                             "status":  "implementation pending",
+                                             "repositoryRoot":  "C:\\Users\\jeffrey.motepe\\OneDrive - ATD-Alliance\\Documents\\atd-helpdesk-deployment\\atd-helpdesk",
+                                             "supersededScripts":  "1074-1085",
+                                             "nextTasks":  [
+                                                               "complete Script 1086 locally",
+                                                               "Finance SharePoint submission and history",
+                                                               "first reviewer comments and approval",
+                                                               "Finance manager sign-off and Quality rating",
+                                                               "email and in-app direct-link lifecycle",
+                                                               "role isolation validation",
+                                                               "production deployment after all gates pass"
+                                                           ],
+                                             "canonicalFiles":  [
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTEXT.md",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTINUATION_PROMPT.md"
+                                                                ]
+                                         }
     },
     {
         "MilestoneId":  "W20261026-004",
@@ -82,7 +186,33 @@
         "ProductionUser":  "atddev",
         "ProductionRoot":  "/var/www/atd-helpdesk",
         "Environment":  "Production",
-        "Reportable":  true
+        "Reportable":  true,
+        "financeWorkspaceContinuation":  {
+                                             "updatedAt":  "2026-11-26T13:32:41.1402856+02:00",
+                                             "project":  "ATD Helpdesk",
+                                             "focus":  "Finance Workspace employee and manager workflow",
+                                             "currentScript":  "1086_finance_employee_manager_access_batch.ps1",
+                                             "status":  "implementation pending",
+                                             "repositoryRoot":  "C:\\Users\\jeffrey.motepe\\OneDrive - ATD-Alliance\\Documents\\atd-helpdesk-deployment\\atd-helpdesk",
+                                             "supersededScripts":  "1074-1085",
+                                             "nextTasks":  [
+                                                               "complete Script 1086 locally",
+                                                               "Finance SharePoint submission and history",
+                                                               "first reviewer comments and approval",
+                                                               "Finance manager sign-off and Quality rating",
+                                                               "email and in-app direct-link lifecycle",
+                                                               "role isolation validation",
+                                                               "production deployment after all gates pass"
+                                                           ],
+                                             "canonicalFiles":  [
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTEXT.md",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTINUATION_PROMPT.md"
+                                                                ]
+                                         }
     },
     {
         "MilestoneId":  "W20261026-005",
@@ -99,7 +229,33 @@
         "ProductionUser":  "atddev",
         "ProductionRoot":  "/var/www/atd-helpdesk",
         "Environment":  "Production",
-        "Reportable":  true
+        "Reportable":  true,
+        "financeWorkspaceContinuation":  {
+                                             "updatedAt":  "2026-11-26T13:32:41.1402856+02:00",
+                                             "project":  "ATD Helpdesk",
+                                             "focus":  "Finance Workspace employee and manager workflow",
+                                             "currentScript":  "1086_finance_employee_manager_access_batch.ps1",
+                                             "status":  "implementation pending",
+                                             "repositoryRoot":  "C:\\Users\\jeffrey.motepe\\OneDrive - ATD-Alliance\\Documents\\atd-helpdesk-deployment\\atd-helpdesk",
+                                             "supersededScripts":  "1074-1085",
+                                             "nextTasks":  [
+                                                               "complete Script 1086 locally",
+                                                               "Finance SharePoint submission and history",
+                                                               "first reviewer comments and approval",
+                                                               "Finance manager sign-off and Quality rating",
+                                                               "email and in-app direct-link lifecycle",
+                                                               "role isolation validation",
+                                                               "production deployment after all gates pass"
+                                                           ],
+                                             "canonicalFiles":  [
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTEXT.md",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTINUATION_PROMPT.md"
+                                                                ]
+                                         }
     },
     {
         "MilestoneId":  "W20261026-006",
@@ -116,7 +272,33 @@
         "ProductionUser":  "atddev",
         "ProductionRoot":  "/var/www/atd-helpdesk",
         "Environment":  "Production",
-        "Reportable":  true
+        "Reportable":  true,
+        "financeWorkspaceContinuation":  {
+                                             "updatedAt":  "2026-11-26T13:32:41.1402856+02:00",
+                                             "project":  "ATD Helpdesk",
+                                             "focus":  "Finance Workspace employee and manager workflow",
+                                             "currentScript":  "1086_finance_employee_manager_access_batch.ps1",
+                                             "status":  "implementation pending",
+                                             "repositoryRoot":  "C:\\Users\\jeffrey.motepe\\OneDrive - ATD-Alliance\\Documents\\atd-helpdesk-deployment\\atd-helpdesk",
+                                             "supersededScripts":  "1074-1085",
+                                             "nextTasks":  [
+                                                               "complete Script 1086 locally",
+                                                               "Finance SharePoint submission and history",
+                                                               "first reviewer comments and approval",
+                                                               "Finance manager sign-off and Quality rating",
+                                                               "email and in-app direct-link lifecycle",
+                                                               "role isolation validation",
+                                                               "production deployment after all gates pass"
+                                                           ],
+                                             "canonicalFiles":  [
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTEXT.md",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTINUATION_PROMPT.md"
+                                                                ]
+                                         }
     },
     {
         "MilestoneId":  "W20261026-007",
@@ -133,7 +315,33 @@
         "ProductionUser":  "atddev",
         "ProductionRoot":  "/var/www/atd-helpdesk",
         "Environment":  "Production",
-        "Reportable":  true
+        "Reportable":  true,
+        "financeWorkspaceContinuation":  {
+                                             "updatedAt":  "2026-11-26T13:32:41.1402856+02:00",
+                                             "project":  "ATD Helpdesk",
+                                             "focus":  "Finance Workspace employee and manager workflow",
+                                             "currentScript":  "1086_finance_employee_manager_access_batch.ps1",
+                                             "status":  "implementation pending",
+                                             "repositoryRoot":  "C:\\Users\\jeffrey.motepe\\OneDrive - ATD-Alliance\\Documents\\atd-helpdesk-deployment\\atd-helpdesk",
+                                             "supersededScripts":  "1074-1085",
+                                             "nextTasks":  [
+                                                               "complete Script 1086 locally",
+                                                               "Finance SharePoint submission and history",
+                                                               "first reviewer comments and approval",
+                                                               "Finance manager sign-off and Quality rating",
+                                                               "email and in-app direct-link lifecycle",
+                                                               "role isolation validation",
+                                                               "production deployment after all gates pass"
+                                                           ],
+                                             "canonicalFiles":  [
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTEXT.md",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTINUATION_PROMPT.md"
+                                                                ]
+                                         }
     },
     {
         "MilestoneId":  "W20261026-008",
@@ -150,7 +358,33 @@
         "ProductionUser":  "atddev",
         "ProductionRoot":  "/var/www/atd-helpdesk",
         "Environment":  "Production",
-        "Reportable":  true
+        "Reportable":  true,
+        "financeWorkspaceContinuation":  {
+                                             "updatedAt":  "2026-11-26T13:32:41.1402856+02:00",
+                                             "project":  "ATD Helpdesk",
+                                             "focus":  "Finance Workspace employee and manager workflow",
+                                             "currentScript":  "1086_finance_employee_manager_access_batch.ps1",
+                                             "status":  "implementation pending",
+                                             "repositoryRoot":  "C:\\Users\\jeffrey.motepe\\OneDrive - ATD-Alliance\\Documents\\atd-helpdesk-deployment\\atd-helpdesk",
+                                             "supersededScripts":  "1074-1085",
+                                             "nextTasks":  [
+                                                               "complete Script 1086 locally",
+                                                               "Finance SharePoint submission and history",
+                                                               "first reviewer comments and approval",
+                                                               "Finance manager sign-off and Quality rating",
+                                                               "email and in-app direct-link lifecycle",
+                                                               "role isolation validation",
+                                                               "production deployment after all gates pass"
+                                                           ],
+                                             "canonicalFiles":  [
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTEXT.md",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTINUATION_PROMPT.md"
+                                                                ]
+                                         }
     },
     {
         "MilestoneId":  "W20261026-009",
@@ -167,7 +401,33 @@
         "ProductionUser":  "atddev",
         "ProductionRoot":  "/var/www/atd-helpdesk",
         "Environment":  "Production",
-        "Reportable":  true
+        "Reportable":  true,
+        "financeWorkspaceContinuation":  {
+                                             "updatedAt":  "2026-11-26T13:32:41.1402856+02:00",
+                                             "project":  "ATD Helpdesk",
+                                             "focus":  "Finance Workspace employee and manager workflow",
+                                             "currentScript":  "1086_finance_employee_manager_access_batch.ps1",
+                                             "status":  "implementation pending",
+                                             "repositoryRoot":  "C:\\Users\\jeffrey.motepe\\OneDrive - ATD-Alliance\\Documents\\atd-helpdesk-deployment\\atd-helpdesk",
+                                             "supersededScripts":  "1074-1085",
+                                             "nextTasks":  [
+                                                               "complete Script 1086 locally",
+                                                               "Finance SharePoint submission and history",
+                                                               "first reviewer comments and approval",
+                                                               "Finance manager sign-off and Quality rating",
+                                                               "email and in-app direct-link lifecycle",
+                                                               "role isolation validation",
+                                                               "production deployment after all gates pass"
+                                                           ],
+                                             "canonicalFiles":  [
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTEXT.md",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTINUATION_PROMPT.md"
+                                                                ]
+                                         }
     },
     {
         "MilestoneId":  "W20261026-010",
@@ -184,7 +444,33 @@
         "ProductionUser":  "atddev",
         "ProductionRoot":  "/var/www/atd-helpdesk",
         "Environment":  "Production",
-        "Reportable":  true
+        "Reportable":  true,
+        "financeWorkspaceContinuation":  {
+                                             "updatedAt":  "2026-11-26T13:32:41.1402856+02:00",
+                                             "project":  "ATD Helpdesk",
+                                             "focus":  "Finance Workspace employee and manager workflow",
+                                             "currentScript":  "1086_finance_employee_manager_access_batch.ps1",
+                                             "status":  "implementation pending",
+                                             "repositoryRoot":  "C:\\Users\\jeffrey.motepe\\OneDrive - ATD-Alliance\\Documents\\atd-helpdesk-deployment\\atd-helpdesk",
+                                             "supersededScripts":  "1074-1085",
+                                             "nextTasks":  [
+                                                               "complete Script 1086 locally",
+                                                               "Finance SharePoint submission and history",
+                                                               "first reviewer comments and approval",
+                                                               "Finance manager sign-off and Quality rating",
+                                                               "email and in-app direct-link lifecycle",
+                                                               "role isolation validation",
+                                                               "production deployment after all gates pass"
+                                                           ],
+                                             "canonicalFiles":  [
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTEXT.md",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTINUATION_PROMPT.md"
+                                                                ]
+                                         }
     },
     {
         "MilestoneId":  "W20261026-011",
@@ -201,7 +487,33 @@
         "ProductionUser":  "atddev",
         "ProductionRoot":  "/var/www/atd-helpdesk",
         "Environment":  "Production",
-        "Reportable":  true
+        "Reportable":  true,
+        "financeWorkspaceContinuation":  {
+                                             "updatedAt":  "2026-11-26T13:32:41.1402856+02:00",
+                                             "project":  "ATD Helpdesk",
+                                             "focus":  "Finance Workspace employee and manager workflow",
+                                             "currentScript":  "1086_finance_employee_manager_access_batch.ps1",
+                                             "status":  "implementation pending",
+                                             "repositoryRoot":  "C:\\Users\\jeffrey.motepe\\OneDrive - ATD-Alliance\\Documents\\atd-helpdesk-deployment\\atd-helpdesk",
+                                             "supersededScripts":  "1074-1085",
+                                             "nextTasks":  [
+                                                               "complete Script 1086 locally",
+                                                               "Finance SharePoint submission and history",
+                                                               "first reviewer comments and approval",
+                                                               "Finance manager sign-off and Quality rating",
+                                                               "email and in-app direct-link lifecycle",
+                                                               "role isolation validation",
+                                                               "production deployment after all gates pass"
+                                                           ],
+                                             "canonicalFiles":  [
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTEXT.md",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTINUATION_PROMPT.md"
+                                                                ]
+                                         }
     },
     {
         "MilestoneId":  "W20261026-012",
@@ -218,7 +530,33 @@
         "ProductionUser":  "atddev",
         "ProductionRoot":  "/var/www/atd-helpdesk",
         "Environment":  "Production",
-        "Reportable":  true
+        "Reportable":  true,
+        "financeWorkspaceContinuation":  {
+                                             "updatedAt":  "2026-11-26T13:32:41.1402856+02:00",
+                                             "project":  "ATD Helpdesk",
+                                             "focus":  "Finance Workspace employee and manager workflow",
+                                             "currentScript":  "1086_finance_employee_manager_access_batch.ps1",
+                                             "status":  "implementation pending",
+                                             "repositoryRoot":  "C:\\Users\\jeffrey.motepe\\OneDrive - ATD-Alliance\\Documents\\atd-helpdesk-deployment\\atd-helpdesk",
+                                             "supersededScripts":  "1074-1085",
+                                             "nextTasks":  [
+                                                               "complete Script 1086 locally",
+                                                               "Finance SharePoint submission and history",
+                                                               "first reviewer comments and approval",
+                                                               "Finance manager sign-off and Quality rating",
+                                                               "email and in-app direct-link lifecycle",
+                                                               "role isolation validation",
+                                                               "production deployment after all gates pass"
+                                                           ],
+                                             "canonicalFiles":  [
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTEXT.md",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTINUATION_PROMPT.md"
+                                                                ]
+                                         }
     },
     {
         "MilestoneId":  "W20261026-013",
@@ -235,7 +573,33 @@
         "ProductionUser":  "atddev",
         "ProductionRoot":  "/var/www/atd-helpdesk",
         "Environment":  "Production",
-        "Reportable":  true
+        "Reportable":  true,
+        "financeWorkspaceContinuation":  {
+                                             "updatedAt":  "2026-11-26T13:32:41.1402856+02:00",
+                                             "project":  "ATD Helpdesk",
+                                             "focus":  "Finance Workspace employee and manager workflow",
+                                             "currentScript":  "1086_finance_employee_manager_access_batch.ps1",
+                                             "status":  "implementation pending",
+                                             "repositoryRoot":  "C:\\Users\\jeffrey.motepe\\OneDrive - ATD-Alliance\\Documents\\atd-helpdesk-deployment\\atd-helpdesk",
+                                             "supersededScripts":  "1074-1085",
+                                             "nextTasks":  [
+                                                               "complete Script 1086 locally",
+                                                               "Finance SharePoint submission and history",
+                                                               "first reviewer comments and approval",
+                                                               "Finance manager sign-off and Quality rating",
+                                                               "email and in-app direct-link lifecycle",
+                                                               "role isolation validation",
+                                                               "production deployment after all gates pass"
+                                                           ],
+                                             "canonicalFiles":  [
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTEXT.md",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTINUATION_PROMPT.md"
+                                                                ]
+                                         }
     },
     {
         "MilestoneId":  "W20261026-014",
@@ -252,7 +616,33 @@
         "ProductionUser":  "atddev",
         "ProductionRoot":  "/var/www/atd-helpdesk",
         "Environment":  "Production",
-        "Reportable":  true
+        "Reportable":  true,
+        "financeWorkspaceContinuation":  {
+                                             "updatedAt":  "2026-11-26T13:32:41.1402856+02:00",
+                                             "project":  "ATD Helpdesk",
+                                             "focus":  "Finance Workspace employee and manager workflow",
+                                             "currentScript":  "1086_finance_employee_manager_access_batch.ps1",
+                                             "status":  "implementation pending",
+                                             "repositoryRoot":  "C:\\Users\\jeffrey.motepe\\OneDrive - ATD-Alliance\\Documents\\atd-helpdesk-deployment\\atd-helpdesk",
+                                             "supersededScripts":  "1074-1085",
+                                             "nextTasks":  [
+                                                               "complete Script 1086 locally",
+                                                               "Finance SharePoint submission and history",
+                                                               "first reviewer comments and approval",
+                                                               "Finance manager sign-off and Quality rating",
+                                                               "email and in-app direct-link lifecycle",
+                                                               "role isolation validation",
+                                                               "production deployment after all gates pass"
+                                                           ],
+                                             "canonicalFiles":  [
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTEXT.md",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTINUATION_PROMPT.md"
+                                                                ]
+                                         }
     },
     {
         "MilestoneId":  "W20261026-015",
@@ -269,6 +659,79 @@
         "ProductionUser":  "atddev",
         "ProductionRoot":  "/var/www/atd-helpdesk",
         "Environment":  "Production",
-        "Reportable":  true
+        "Reportable":  true,
+        "financeWorkspaceContinuation":  {
+                                             "updatedAt":  "2026-11-26T13:32:41.1402856+02:00",
+                                             "project":  "ATD Helpdesk",
+                                             "focus":  "Finance Workspace employee and manager workflow",
+                                             "currentScript":  "1086_finance_employee_manager_access_batch.ps1",
+                                             "status":  "implementation pending",
+                                             "repositoryRoot":  "C:\\Users\\jeffrey.motepe\\OneDrive - ATD-Alliance\\Documents\\atd-helpdesk-deployment\\atd-helpdesk",
+                                             "supersededScripts":  "1074-1085",
+                                             "nextTasks":  [
+                                                               "complete Script 1086 locally",
+                                                               "Finance SharePoint submission and history",
+                                                               "first reviewer comments and approval",
+                                                               "Finance manager sign-off and Quality rating",
+                                                               "email and in-app direct-link lifecycle",
+                                                               "role isolation validation",
+                                                               "production deployment after all gates pass"
+                                                           ],
+                                             "canonicalFiles":  [
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_DEVELOPMENT_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.md",
+                                                                    "docs\\ATD_HELPDESK_MILESTONE_TRACKER.json",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTEXT.md",
+                                                                    "docs\\ATD_HELPDESK_NEW_CONVERSATION_CONTINUATION_PROMPT.md"
+                                                                ]
+                                         }
+    },
+    {
+        "id":  "FIN-ACCESS-1127",
+        "status":  "completed",
+        "completedAt":  "2026-11-27T12:59:22.8248198+02:00",
+        "summary":  "Production Finance memberships and exact manager authority aligned; live landing gate passed",
+        "next":  "Finance workflow four-batch implementation"
+    },
+    {
+        "date":  "2026-12-01",
+        "id":  "FINANCE-KPI-RUNTIME-2026-12-01",
+        "status":  "in_progress",
+        "completed":  [
+                          "Finance landing deployed at 6efb2df",
+                          "Finance memberships repaired",
+                          "Monthly KPI database foundation applied",
+                          "KPI source pushed at 2f93bb1",
+                          "Month-End runtime contract repaired",
+                          "KPI ticket scoring query repaired",
+                          "Ticket participation migration applied",
+                          "Production service restarted and health passed"
+                      ],
+        "pending":  [
+                        "Resolve finance_kpis versus finance_kpi_objectives model",
+                        "Deploy corrected KPI release selectively",
+                        "Add KPI selectors to journals reconciliations and month-end",
+                        "Import reconciled Finance KPI workbook",
+                        "Complete Month-End KPI and participation acceptance",
+                        "Repair employee IT catalogue visibility",
+                        "Reconcile production source drift"
+                    ],
+        "continuation":  "Verify Script 1154 runtime first, then correct KPI entity model before deploying 2f93bb1."
+    },
+    {
+        "id":  "ATD-CHECKPOINT-1161-DUAL-LOGIN-KPI-DASHBOARD",
+        "date":  "2026-12-02",
+        "status":  "validated_not_deployed",
+        "summary":  "Dual-login password administration and employee-owned Finance monthly KPI model validated; pushed only; Finance dashboard completion remains active.",
+        "commit":  null,
+        "productionDeployment":  false,
+        "next":  [
+                     "Finance dashboard gap implementation",
+                     "Journal reconciliation and month-end KPI selectors",
+                     "Monthly lock reopen and YTD reporting",
+                     "KPI workbook reconciliation",
+                     "Employee IT catalogue repair"
+                 ]
     }
 ]

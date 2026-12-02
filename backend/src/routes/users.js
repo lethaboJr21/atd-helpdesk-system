@@ -1,5 +1,5 @@
 const express = require("express");
-
+const bcrypt = require("bcryptjs");
 const pool = require("../db/pool");
 const auth = require("../middleware/auth");
 const allowRoles = require("../middleware/roles");
@@ -26,7 +26,8 @@ const USER_SELECT = `
   microsoft_sync_status, employee_number, manager_name, site,
   employment_status, start_date, termination_date, alternative_email,
   last_login_at, archived_at, archived_by, archive_reason, account_type,
-  deactivated_at, deactivated_by, deactivation_reason
+  deactivated_at, deactivated_by, deactivation_reason,
+  (password_hash IS NOT NULL) AS has_local_password
 `;
 
 function normalizeValue(value) { return String(value || "").trim().toLowerCase(); }
@@ -409,6 +410,11 @@ router.put("/:id/role", allowRoles("admin", "superadmin"), async (request, respo
       return response.status(400).json({ error: "The final active superadministrator cannot be demoted." });
     }
     const result = await client.query(`UPDATE users SET role=$1,updated_at=NOW() WHERE id=$2 RETURNING ${USER_SELECT}`, [requestedRole, target.id]);
+    if (requestedRole === "manager") {
+      await client.query(`UPDATE finance_employee_responsibilities SET is_finance_manager=TRUE,updated_at=NOW() WHERE user_id=$1`, [target.id]);
+    } else if (requestedRole === "user") {
+      await client.query(`UPDATE finance_employee_responsibilities SET is_finance_manager=FALSE,updated_at=NOW() WHERE user_id=$1`, [target.id]);
+    }
     await writeAudit(client, request, target.id, "user_role_updated", { role: target.role }, { role: requestedRole });
     await client.query("COMMIT");
     return response.json(result.rows[0]);
@@ -448,6 +454,44 @@ async function lifecycleAction(request, response, action) {
   } finally { client.release(); }
 }
 
+router.put("/:id/password", allowRoles("admin", "superadmin"), async (request, response) => {
+  const client = await pool.connect();
+  try {
+    const password = String(request.body.password || "");
+    const reason = String(request.body.reason || "").trim();
+    const allowMicrosoftSso = request.body.allowMicrosoftSso !== false;
+    if (password.length < 8) return response.status(400).json({ error: "Password must be at least 8 characters." });
+    if (reason.length < 5) return response.status(400).json({ error: "A governance reason of at least 5 characters is required." });
+    await client.query("BEGIN");
+    const target = await getUserById(request.params.id, client);
+    if (!canManageTargetUser(request, response, target)) { await client.query("ROLLBACK"); return; }
+    if ((target.account_type || "person") !== "person") { await client.query("ROLLBACK"); return response.status(400).json({ error: "Local interactive passwords may be assigned only to person accounts." }); }
+    const hash = await bcrypt.hash(password, 10);
+    await client.query("UPDATE users SET password_hash=$2,updated_at=NOW() WHERE id=$1", [target.id, hash]);
+    await client.query(`INSERT INTO user_authentication_policies(user_id,allow_microsoft_sso,allow_local_password,preferred_method,policy_reason,updated_by_user_id,updated_at)
+      VALUES($1,$2,TRUE,'local_password',$3,$4,NOW()) ON CONFLICT(user_id) DO UPDATE SET allow_microsoft_sso=EXCLUDED.allow_microsoft_sso,allow_local_password=TRUE,preferred_method='local_password',policy_reason=EXCLUDED.policy_reason,updated_by_user_id=EXCLUDED.updated_by_user_id,updated_at=NOW()`, [target.id, allowMicrosoftSso, reason, request.user.id]);
+    await writeAudit(client, request, target.id, target.has_local_password ? "user_password_reset" : "user_password_added", { hasLocalPassword: Boolean(target.has_local_password) }, { hasLocalPassword: true, allowMicrosoftSso }, { reason });
+    await client.query("COMMIT");
+    return response.json({ ok: true, hasLocalPassword: true, allowMicrosoftSso, loginOptions: allowMicrosoftSso ? ["microsoft","local_password"] : ["local_password"] });
+  } catch (error) { await client.query("ROLLBACK").catch(() => {}); console.error("Set user password failed:", error); return response.status(500).json({ error: "Failed to set the account password." }); }
+  finally { client.release(); }
+});
+router.delete("/:id/password", allowRoles("admin", "superadmin"), async (request, response) => {
+  const client = await pool.connect();
+  try {
+    const reason = String(request.body.reason || "").trim();
+    if (reason.length < 5) return response.status(400).json({ error: "A governance reason of at least 5 characters is required." });
+    await client.query("BEGIN");
+    const target = await getUserById(request.params.id, client);
+    if (!canManageTargetUser(request, response, target)) { await client.query("ROLLBACK"); return; }
+    await client.query("UPDATE users SET password_hash=NULL,updated_at=NOW() WHERE id=$1", [target.id]);
+    await client.query(`INSERT INTO user_authentication_policies(user_id,allow_microsoft_sso,allow_local_password,preferred_method,policy_reason,updated_by_user_id,updated_at)
+      VALUES($1,TRUE,FALSE,'microsoft',$2,$3,NOW()) ON CONFLICT(user_id) DO UPDATE SET allow_microsoft_sso=TRUE,allow_local_password=FALSE,preferred_method='microsoft',policy_reason=EXCLUDED.policy_reason,updated_by_user_id=EXCLUDED.updated_by_user_id,updated_at=NOW()`, [target.id, reason, request.user.id]);
+    await writeAudit(client, request, target.id, "user_password_disabled", { hasLocalPassword: Boolean(target.has_local_password) }, { hasLocalPassword: false, allowMicrosoftSso: true }, { reason });
+    await client.query("COMMIT"); return response.json({ ok: true, hasLocalPassword: false, loginOptions: ["microsoft"] });
+  } catch (error) { await client.query("ROLLBACK").catch(() => {}); console.error("Disable user password failed:", error); return response.status(500).json({ error: "Failed to disable the account password." }); }
+  finally { client.release(); }
+});
 router.put("/:id/deactivate", allowRoles("admin", "superadmin"), (req, res) => lifecycleAction(req, res, "deactivate"));
 router.put("/:id/reactivate", allowRoles("admin", "superadmin"), (req, res) => lifecycleAction(req, res, "reactivate"));
 router.put("/:id/archive", allowRoles("admin", "superadmin"), (req, res) => lifecycleAction(req, res, "archive"));
