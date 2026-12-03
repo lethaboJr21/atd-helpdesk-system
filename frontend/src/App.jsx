@@ -38,12 +38,13 @@ import TicketMonitorPage from "./pages/TicketMonitorPage";
 import WaitingApproval from "./pages/WaitingApproval";
 import TermsAcceptancePage from "./pages/TermsAcceptancePage";
 import FirstLoginOnboardingPage from "./pages/FirstLoginOnboardingPage";
-import { employeeExperienceApi, termsApi } from "./services/api";
+import { employeeExperienceApi, financeWorkspaceApi, termsApi } from "./services/api";
 import GroupManagementPage from "./pages/GroupManagementPage";
 import Workspaces from "./pages/Workspaces";
 import WorkspaceCatalogueManager from "./pages/WorkspaceCatalogueManager";
 import WorkspaceDashboard from "./pages/WorkspaceDashboard";
-import FinanceWorkspace from "./pages/FinanceWorkspace";
+import FinanceWorkspace from "./pages/FinanceWorkspace";
+
 import FinanceTicketDetailPage from "./pages/FinanceTicketDetailPage";
 import PdmOperationsDashboard from "./pages/PdmOperationsDashboard";
 import KnowledgePage from "./pages/KnowledgePage";
@@ -209,7 +210,7 @@ function FinanceWorkspaceRoute({ children }) {
   const [state, setState] = useState({ loading: true, allowed: false });
   useEffect(() => {
     let active = true;
-    import("./services/api").then(({ financeWorkspaceApi }) => financeWorkspaceApi.accessContext())
+    Promise.resolve(financeWorkspaceApi.accessContext())
       .then(() => active && setState({ loading: false, allowed: true }))
       .catch(() => active && setState({ loading: false, allowed: false }));
     return () => { active = false; };
@@ -245,9 +246,8 @@ function HomeRoute({ production }) {
       setFinanceLanding({ loading: false, allowed: false });
       return () => { active = false; };
     }
-    import("./services/api")
-      .then(({ financeWorkspaceApi }) => financeWorkspaceApi.accessContext())
-      .then(() => active && setFinanceLanding({ loading: false, allowed: true }))
+    financeWorkspaceApi.accessContext()
+        .then(() => active && setFinanceLanding({ loading: false, allowed: true }))
       .catch(() => active && setFinanceLanding({ loading: false, allowed: false }));
     return () => { active = false; };
   }, [employeeView, financeLandingRole, production, user?.id]);
@@ -260,7 +260,6 @@ function HomeRoute({ production }) {
   if (role === "user" || employeeView) return <EmployeeDashboard />;
   return <Dashboard />;
 }
-
 function EmployeeRoute({ children }) {
   const {
     user,

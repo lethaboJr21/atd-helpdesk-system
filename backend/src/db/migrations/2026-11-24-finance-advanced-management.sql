@@ -64,14 +64,14 @@ CREATE TABLE IF NOT EXISTS finance_delegated_authority(
  id BIGSERIAL PRIMARY KEY,
  delegator_user_id BIGINT NOT NULL REFERENCES users(id),
  delegate_user_id BIGINT NOT NULL REFERENCES users(id),
- scope VARCHAR(60) NOT NULL,
- expires_at TIMESTAMPTZ NOT NULL CHECK(expires_at <= NOW() + INTERVAL '30 days'),
- reason TEXT NOT NULL,
+  scope VARCHAR(60) NOT NULL,
+  expires_at TIMESTAMPTZ NOT NULL CHECK(expires_at <= NOW() + INTERVAL '30 days'),
+  reason TEXT NOT NULL,
  revoked_at TIMESTAMPTZ,
  revoked_by BIGINT REFERENCES users(id),
  revocation_reason TEXT,
  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
-CREATE INDEX IF NOT EXISTS ix_da_delegate_active ON finance_delegated_authority(delegate_user_id) WHERE revoked_at IS NULL AND expires_at > NOW();
+CREATE INDEX IF NOT EXISTS ix_da_delegate_active ON finance_delegated_authority(delegate_user_id) WHERE revoked_at IS NULL;
 
 CREATE TABLE IF NOT EXISTS finance_journal_workflow_audits(
  id BIGSERIAL PRIMARY KEY,

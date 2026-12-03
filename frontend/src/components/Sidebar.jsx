@@ -62,6 +62,9 @@ export default function Sidebar({
   const hrDepartment = ["hr", "human resources"].includes(
     String(user?.department || "").trim().toLowerCase()
   );
+  const financeDepartment = ["finance", "finance department"].includes(
+    String(user?.department || "").trim().toLowerCase()
+  );
   const department = String(user?.department || "").trim().toLowerCase();
   const jobTitle = String(user?.job_title || user?.title || "").trim().toLowerCase();
   const pdmReporter = (
@@ -108,6 +111,14 @@ export default function Sidebar({
       icon: UsersRound,
       label: "HR Workspace",
       path: "/hr-workspace",
+    });
+  }
+
+  if (financeDepartment) {
+    employeeItems.push({
+      icon: WalletCards,
+      label: "Finance Workspace",
+      path: "/finance-workspace",
     });
   }
 

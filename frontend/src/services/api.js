@@ -571,6 +571,8 @@ export const financeWorkspaceApi = {
   monthlyKpiOptions: (params) => api.get("/finance-workspace/monthly-kpi/options", { params }),
   monthlyKpiEvidence: (params) => api.get("/finance-workspace/monthly-kpi/evidence", { params }),
   saveMonthlyKpiReview: (kpiId, data) => api.put(`/finance-workspace/monthly-kpi/reviews/${kpiId}`, data),
+  monthlyKpiSummary: (params) => api.get("/finance-workspace/monthly-kpi/summary", { params }),
+  reopenMonthlyKpiReview: (kpiId, data) => api.post(`/finance-workspace/monthly-kpi/reviews/${kpiId}/reopen`, data),
   linkMonthlyKpiWork: (data) => api.post("/finance-workspace/monthly-kpi/work-links", data),
   kpiScores: (params={}) => api.get("/finance-workspace/kpi-scores",{params}),
   recalculateKpiScores: (data={}) => api.post("/finance-workspace/kpi-scores/recalculate",data),

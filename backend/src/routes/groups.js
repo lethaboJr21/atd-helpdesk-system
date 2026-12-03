@@ -97,12 +97,12 @@ router.get("/catalogue", async (_request, response) => {
 });
 
 /**
- * Agent directory for assignment pickers â€” open to all authenticated users.
+ * Agent directory for assignment pickers — open to all authenticated users.
  * Recommendation order factors, in priority order:
- *   1. availability â€” rostered agents currently off shift sink to the bottom
- *   2. relevant experience â€” has resolved this sub-category / category before
- *   3. current workload â€” fewer active tickets wins
- *   4. depth of experience â€” resolution counts (never shown to the user)
+ *   1. availability — rostered agents currently off shift sink to the bottom
+ *   2. relevant experience — has resolved this sub-category / category before
+ *   3. current workload — fewer active tickets wins
+ *   4. depth of experience — resolution counts (never shown to the user)
  */
 router.get("/requesters", allowRoles(...OPERATIONS_ROLES), async (_request, response) => {
   try {

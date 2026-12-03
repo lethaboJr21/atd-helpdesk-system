@@ -183,7 +183,7 @@ export const ASSET_REASONS = [
   "Damaged",
 ];
 
-/** Freshservice-aligned impact Ã— urgency â†’ priority (ITIL style). */
+/** Freshservice-aligned impact × urgency → priority (ITIL style). */
 export function suggestPriority(impact, urgency) {
   const rank = { Low: 1, Medium: 2, High: 3 };
   const score = (rank[impact] || 2) + (rank[urgency] || 2);

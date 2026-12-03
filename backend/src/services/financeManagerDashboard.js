@@ -1,4 +1,4 @@
-﻿const pool = require("../db/pool");
+const pool = require("../db/pool");
 
 const TARGET_KPI_SCORE = 80;
 
@@ -50,7 +50,7 @@ async function getSummary() {
             COUNT(*) FILTER(WHERE t.status NOT IN('completed','closed'))::int outstanding
      FROM finance_close_tasks t
      JOIN finance_close_periods p ON p.id=t.period_id
-     WHERE p.period_key=TO_CHAR(NOW(),'YYYY-MM')`
+     WHERE p.period=TO_CHAR(NOW(),'YYYY-MM')`
   );
   return {
     ...r.rows[0],
@@ -411,4 +411,3 @@ async function buildManagerDashboard({ managerUserId, period }) {
 }
 
 module.exports = { buildManagerDashboard, TARGET_KPI_SCORE };
-

@@ -750,7 +750,7 @@ export default function ItDashboardPage() {
               </span>
             </h2>
             <button onClick={() => setDrilldown(null)} className="text-sm text-slate-500 hover:text-slate-700">
-              âœ• Close
+              ✕ Close
             </button>
           </div>
           <div className="mt-3 space-y-1.5">

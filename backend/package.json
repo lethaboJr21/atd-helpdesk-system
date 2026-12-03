@@ -38,5 +38,13 @@
                             "@babel/core":  "^7.29.0",
                             "@babel/preset-env":  "^7.29.0",
                             "babel-jest":  "^29.7.0"
-                        }
+                        },
+    "nodemonConfig":  {
+                          "ignore":  [
+                                         "src/db/migrations/**",
+                                         "../reports/**",
+                                         "../Batch backups/**",
+                                         "../backups/**"
+                                     ]
+                      }
 }

@@ -113,7 +113,7 @@ export default function GuestLineIntakePage() {
           <div className="flex items-center gap-3">
             <div className="rounded-2xl bg-cyan-400/15 p-3 text-cyan-300"><Factory className="h-6 w-6" /></div>
             <div>
-              <p className="text-xs font-black uppercase tracking-[.2em] text-cyan-300">ATD Helpdesk Â· Line Support</p>
+              <p className="text-xs font-black uppercase tracking-[.2em] text-cyan-300">ATD Helpdesk · Line Support</p>
               <h1 className="mt-1 text-2xl font-black sm:text-3xl">Report a station issue</h1>
             </div>
           </div>
@@ -148,7 +148,7 @@ export default function GuestLineIntakePage() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="text-sm font-bold text-slate-700">Support team
                   <select className={inputClass} value={workspace} onChange={(event) => setWorkspace(event.target.value)} required>
-                    <option value="">Choose IT or PDM</option><option value="IT">IT Â· Network support</option><option value="PDM">PDM Â· Process and line support</option>
+                    <option value="">Choose IT or PDM</option><option value="IT">IT · Network support</option><option value="PDM">PDM · Process and line support</option>
                   </select>
                 </label>
                 <label className="text-sm font-bold text-slate-700">Station
@@ -170,7 +170,7 @@ export default function GuestLineIntakePage() {
               <label className="block text-sm font-bold text-slate-700">Issue
                 <select className={inputClass} value={selection.catalogueItemId} onChange={updateSelection("catalogueItemId")} required disabled={!workspace || !catalogue.length}>
                   <option value="">{workspace ? "Choose an issue" : "Choose a support team first"}</option>
-                  {catalogue.map((item) => <option key={item.id} value={item.id}>{[item.category, item.sub_category, item.item_name].filter(Boolean).join(" / ")} Â· {item.default_priority}</option>)}
+                  {catalogue.map((item) => <option key={item.id} value={item.id}>{[item.category, item.sub_category, item.item_name].filter(Boolean).join(" / ")} · {item.default_priority}</option>)}
                 </select>
               </label>
               {!message && (

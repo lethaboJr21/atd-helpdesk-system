@@ -14,6 +14,9 @@ const pool = new Pool(
         //  Use DATABASE_URL if it exists
         connectionString: process.env.DATABASE_URL,
 
+        // ✅ Pin the text encoding so mojibake cannot enter via client encoding drift
+        client_encoding: "UTF8",
+
         // ✅ Development-safe pool settings
         max: 10,
         idleTimeoutMillis: 30000,
@@ -26,6 +29,9 @@ const pool = new Pool(
         database: process.env.DB_NAME,
         user: process.env.DB_USER,
         password: String(process.env.DB_PASSWORD || ""),
+
+        // ✅ Pin the text encoding so mojibake cannot enter via client encoding drift
+        client_encoding: "UTF8",
 
         // ✅ Development-safe pool settings
         max: 10,

@@ -118,7 +118,7 @@ function assignmentLabel(ticket){
   if(!ticket)return "Unassigned";
   const agent=ticket.assigned_to_name||(ticket.assigned_to_user_id?`User #${ticket.assigned_to_user_id}`:"Unassigned");
   const group=ticket.assigned_group_name||(ticket.assigned_group_id?`Group #${ticket.assigned_group_id}`:"No group");
-  return `${agent} Â· ${group}`;
+  return `${agent} · ${group}`;
 }
 function emitTicketChange(req,changeType,ticket){
   const io=req.app.get("io");
@@ -1097,7 +1097,7 @@ router.post("/:id/assign",allowTicketOperations,async(req,res)=>{
   }
 });
 /**
- * Requester-driven assignment â€” employees may pick or change the agent on
+ * Requester-driven assignment — employees may pick or change the agent on
  * their own active tickets. The group follows the agent's membership so the
  * assignment always stays valid.
  */

@@ -35,15 +35,15 @@ const ENTITIES = {
   gt: ">",
   quot: '"',
   apos: "'",
-  rsquo: "â€™",
-  lsquo: "â€˜",
-  rdquo: "â€",
+  rsquo: "’",
+  lsquo: "‘",
+  rdquo: "”",
   ldquo: "–",
-  ndash: "â€“",
+  ndash: "–",
   mdash: "—",
   hellip: "…",
   middot: "·",
-  bull: "â€¢",
+  bull: "•",
 };
 
 /** Freshservice description_text still carries HTML entities and stray tags. */
@@ -68,7 +68,7 @@ function summarise(text, limit = 180) {
   const clean = decodeEntities(text)
     .replace(/\s+/g, " ")
     // Drop leading punctuation/colons left behind by stripped markup.
-    .replace(/^[\s:;,.\-â€“—â€¢·]+/, "")
+    .replace(/^[\s:;,.\-–—•·]+/, "")
     .trim();
   if (!clean) return "";
   if (clean.length <= limit) return clean;

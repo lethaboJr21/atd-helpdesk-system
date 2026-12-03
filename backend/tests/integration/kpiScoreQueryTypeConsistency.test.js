@@ -56,7 +56,7 @@ describe("KPI score query type consistency (Fix A — error 42804)", () => {
 
   describe("parameterized query discipline (RC-1)", () => {
     it("uses $1/$2 placeholders, not string interpolation, in /kpi-scores", () => {
-      expect(routeSource).toContain("WHERE s.period_key=$1");
+      expect(routeSource).toContain("WHERE s.period_key=ANY($1::text[])");
     });
   });
 });

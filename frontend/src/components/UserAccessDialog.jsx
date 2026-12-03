@@ -5,7 +5,7 @@ import { adminControlsApi } from "../services/api";
 const FEATURE_SECTIONS = [
   { title: "Employee experience", keys: ["employee_dashboard", "my_tickets", "my_assets", "report_incident", "request_service", "request_asset", "request_change", "knowledge", "notifications"] },
   { title: "Operations experience", keys: ["operations_dashboard", "ticket_workspace", "asset_register", "production_operations"] },
-  { title: "Administration", keys: ["user_management", "group_management", "admin_settings"] },
+  { title: "Administration", keys: ["user_management", "group_management", "admin_settings", "workspace_management"] },
 ];
 
 const FEATURE_LABELS = {
@@ -14,7 +14,7 @@ const FEATURE_LABELS = {
   request_change: "Change Management", knowledge: "Knowledge Base", notifications: "Notifications",
   operations_dashboard: "Operations Dashboard", ticket_workspace: "Ticket Workspace", asset_register: "Asset Register",
   production_operations: "Production Operations", user_management: "User Administration",
-  group_management: "Groups and Agents", admin_settings: "Admin Settings",
+  group_management: "Groups and Agents", admin_settings: "Admin Settings", workspace_management: "Workspace Management",
 };
 
 function getErrorMessage(error) {

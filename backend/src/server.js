@@ -91,6 +91,7 @@ const corsOptions = {
 
 app.set("trust proxy", 1);
 app.disable("x-powered-by");
+app.set("json charset", "utf-8");
 
 const io = new Server(server, { cors: corsOptions, transports: ["websocket", "polling"] });
 app.set("io", io);
