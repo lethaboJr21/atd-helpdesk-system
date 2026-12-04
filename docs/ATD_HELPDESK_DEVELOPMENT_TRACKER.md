@@ -2507,3 +2507,11 @@ Then inspect the latest Script 1086 report in reports/. If Script 1086 has not p
 - Release decision: commit and push to GitLab and GitHub only. No production deployment and no migration application in this batch.
 - Next active work: inspect and complete Finance employee/manager dashboards, Journal/Reconciliation/Month-End KPI selectors, monthly lock/reopen/YTD reporting, workbook reconciliation, and employee IT catalogue repair.
 - Continuity: preserve production drift; do not use production git pull, git clean, reset --hard, restore ., or checkout ..
+
+## ATD-CHECKPOINT-1175-UNIFIED-ERROR-LOGGER-AUTH-AVATAR
+
+- Added unified governed error lifecycle foundation, immutable lifecycle events, recurrence reopening, fixed/accepted-risk evidence fields, and indexed status reporting.
+- Hardened missing profile-media files to return 404 and preserve initials fallback instead of HTTP 500.
+- Preserved and validated the local User Administration Password tab and dual-login API methods.
+- Production deployment and database migration remain gated after commit/push verification.
+

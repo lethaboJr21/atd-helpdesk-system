@@ -5,7 +5,7 @@ const DEDUP_WINDOW_MS = parseInt(process.env.PULSE_DEDUP_WINDOW_MS || "300000", 
 const RETENTION_DAYS = parseInt(process.env.PULSE_ERROR_RETENTION_DAYS || "90", 10);
 const RATE_LIMIT_PER_MIN = parseInt(process.env.PULSE_RATE_LIMIT_PER_MIN || "60", 10);
 const BUFFER_MAX = parseInt(process.env.PULSE_BUFFER_MAX || "100", 10);
-const RESOLUTION_STATUSES = new Set(["open", "investigating", "fixed"]);
+const RESOLUTION_STATUSES = new Set(["open","acknowledged","investigating","verification_pending","fixed","reopened","accepted_risk"]);
 
 const SENSITIVE_KEYS = ["password", "token", "secret", "authorization", "apikey", "access_token", "refresh_token"];
 const PII_KEYS = ["email", "phone", "employeeid", "employee_id", "userid", "user_id"];
@@ -106,10 +106,9 @@ async function captureError(error, context = {}, options = {}) {
         `UPDATE error_log_entries
          SET "occurrenceCount"="occurrenceCount"+1,
              "lastOccurredAt"=NOW(),
-             "resolutionStatus"=CASE WHEN "resolutionStatus"='fixed' THEN 'open' ELSE "resolutionStatus" END,
-             "fixedAt"=CASE WHEN "resolutionStatus"='fixed' THEN NULL ELSE "fixedAt" END,
-             "fixedBy"=CASE WHEN "resolutionStatus"='fixed' THEN NULL ELSE "fixedBy" END,
-             "resolutionSolution"=CASE WHEN "resolutionStatus"='fixed' THEN NULL ELSE "resolutionSolution" END
+             "reopenCount"=CASE WHEN "resolutionStatus"='fixed' THEN "reopenCount"+1 ELSE "reopenCount" END,
+             "resolutionStatus"=CASE WHEN "resolutionStatus"='fixed' THEN 'reopened' ELSE "resolutionStatus" END,
+             "fixedAt"="fixedAt", "fixedBy"="fixedBy", "resolutionSolution"="resolutionSolution"
          WHERE "correlationId"=$1`,
         [existing.rows[0].correlationId]
       );
@@ -213,23 +212,25 @@ async function confirmRootCause(correlationId, developerId, refinement) {
 async function updateResolution(correlationId, input = {}, userId) {
   const status = String(input.status || "").trim().toLowerCase();
   if (!RESOLUTION_STATUSES.has(status)) {
-    throw Object.assign(new Error("Choose Open, Investigating or Fixed."), { status: 400 });
+    throw Object.assign(new Error("Choose a valid governed error lifecycle status."), { status: 400 });
   }
 
   const solution = String(input.solution || "").trim();
-  if (status === "fixed" && !solution) {
+  if (["fixed","accepted_risk"].includes(status) && !solution) {
     throw Object.assign(new Error("Record the solution introduced before marking this error fixed."), { status: 400 });
   }
 
   const result = await pool.query(
     `UPDATE error_log_entries
      SET "resolutionStatus"=$2,
+         "rootCauseSummary"=COALESCE($5,"rootCauseSummary"), "verificationNote"=COALESCE($6,"verificationNote"), "commitReference"=COALESCE($7,"commitReference"), "deploymentReference"=COALESCE($8,"deploymentReference"),
+         "rootCauseSummary"=COALESCE($5,"rootCauseSummary"), "verificationNote"=COALESCE($6,"verificationNote"), "commitReference"=COALESCE($7,"commitReference"), "deploymentReference"=COALESCE($8,"deploymentReference"),
          "resolutionSolution"=CASE WHEN $2='fixed' THEN $3 ELSE "resolutionSolution" END,
          "fixedAt"=CASE WHEN $2='fixed' THEN NOW() ELSE NULL END,
          "fixedBy"=CASE WHEN $2='fixed' THEN $4 ELSE NULL END
      WHERE "correlationId"=$1 AND "archived_at" IS NULL
      RETURNING "correlationId","resolutionStatus","resolutionSolution","fixedAt","fixedBy"`,
-    [correlationId, status, solution || null, userId]
+    [correlationId, status, solution || null, userId, input.rootCauseSummary||null, input.verificationNote||null, input.commitReference||null, input.deploymentReference||null]
   );
   return result.rows[0] || null;
 }
